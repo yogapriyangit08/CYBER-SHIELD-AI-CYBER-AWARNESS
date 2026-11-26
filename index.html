@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield Simulator - Interactive Cyber Security Awareness</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- WELCOME / PARTICIPANT NAME MODAL -->
+    <div id="welcome-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-icon">🛡️</div>
+            <h2>Welcome to CyberShield Simulator</h2>
+            <p>Enter your full name to begin the interactive cyber security challenge and generate your personalized E-Certificate of Appreciation.</p>
+            <input type="text" id="participant-name-input" placeholder="Enter your full name (e.g., Karthik S)" maxlength="40" onkeypress="if(event.key==='Enter') startChallenge()">
+            <button class="action-btn" onclick="startChallenge()">Start Interactive Challenge 🚀</button>
+        </div>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">🛡️ CyberShield <span>Simulator</span></div>
+        <div class="score-board">
+            <span class="user-tag">👤 <strong id="nav-user-name">Participant</strong></span>
+            <span>Score: <strong id="total-score">0</strong> / 500</span>
+            <span id="badge-status" class="badge-locked">🔒 Rookie</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Test Your Cyber Survival Skills</h1>
+            <p>Complete five cyber-awareness topics, earn up to 500 points, and download your E-Certificate!</p>
+            <div class="nav-tabs">
+                <button class="tab-btn active" id="tab-scam-chat" onclick="switchTab('scam-chat')">1. Live Scam Chat</button>
+                <button class="tab-btn" id="tab-password-cracker" onclick="switchTab('password-cracker')">2. Password Hacker</button>
+                <button class="tab-btn" id="tab-phishing-spotter" onclick="switchTab('phishing-spotter')">3. Spot the Fake Site</button>
+                <button class="tab-btn" id="tab-privacy-awareness" onclick="switchTab('privacy-awareness')">4. Privacy & Data</button>
+                <button class="tab-btn" id="tab-device-security" onclick="switchTab('device-security')">5. Device Security</button>
+                <button class="tab-btn" id="tab-certificate-tab" onclick="switchTab('certificate-tab')">6. E-Certificate 🏆</button>
+            </div>
+        </section>
+
+        <aside class="cyber-buddy" aria-labelledby="cyber-buddy-title">
+            <div class="cyber-buddy-avatar" aria-hidden="true">🤖</div>
+            <div class="cyber-buddy-copy">
+                <strong id="cyber-buddy-title">Byte the Cyber Buddy</strong>
+                <p id="cyber-buddy-message" aria-live="polite">Ready for your mission! My password is so secret, even I forgot it. Excellent security; questionable memory.</p>
+            </div>
+            <button class="buddy-joke-btn" type="button" onclick="tellCyberJoke()">Tell me a cyber joke 😄</button>
+        </aside>
+
+        <!-- MODULE 1: LIVE SCAM CHAT SIMULATOR -->
+        <section id="scam-chat" class="module active">
+            <div class="module-header">
+                <h2>📱 Live Scam Chat Simulator</h2>
+                <p>Sandhegamana message vandhirukku! Unga panamum personal data-vum safe-a irukka sariyana response-a choose pannunga.</p>
+            </div>
+            <div class="phone-mockup">
+                <div class="phone-header">
+                    <div class="caller-info">
+                        <span class="avatar">⚠️</span>
+                        <div>
+                            <h4 id="sender-name">+91 98XXX XXXXX (Unknown)</h4>
+                            <small id="scenario-counter">Message 1 of 3</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-box" id="chat-box"></div>
+                <div class="chat-options" id="chat-options"></div>
+                <div id="chat-feedback" class="feedback-box hidden"></div>
+            </div>
+        </section>
+
+        <!-- MODULE 2: REAL-TIME PASSWORD HACKER -->
+        <section id="password-cracker" class="module">
+            <div class="module-header">
+                <h2>🔐 Real-Time Password Hacker Test</h2>
+                <p id="pwd-challenge-prompt">Indha challenge rule-a meet pannura sample password create pannunga. Unga real password-a use pannadheenga!</p>
+            </div>
+            <div class="hacker-card">
+                <div class="challenge-banner" id="pwd-special-rule">
+                    🎯 Extra challenge: load aagudhu...
+                </div>
+                <div class="input-group">
+                    <input type="text" id="password-input" placeholder="Sample password type pannunga (real password vendaam)..." oninput="analyzePassword()">
+                    <button onclick="togglePasswordVisibility()" id="toggle-vis" title="Password-a kaattu/marai">👁️</button>
+                </div>
+                <div class="strength-meter">
+                    <div id="strength-bar"></div>
+                </div>
+                <div class="crack-stats">
+                    <div class="stat-box">
+                        <span>Password crack aaga edukkum neram:</span>
+                        <h3 id="crack-time">Udane</h3>
+                    </div>
+                    <div class="stat-box">
+                        <span>Password paadhukaappu alavu:</span>
+                        <h3 id="strength-label">Kaaliga irukku</h3>
+                    </div>
+                </div>
+                <ul class="checklist" id="pwd-checklist">
+                    <li id="chk-length">❌ Kuraindhadhu 12 characters</li>
+                    <li id="chk-upper">❌ Capital & small letters</li>
+                    <li id="chk-number">❌ Numbers (0-9)</li>
+                    <li id="chk-symbol">❌ Special symbols (@, #, $, !)</li>
+                    <li id="chk-custom" style="grid-column: span 2;">❌ Challenge rule meet aaganum</li>
+                </ul>
+                <button class="action-btn" id="claim-pwd-pts" onclick="claimPasswordPoints()" disabled>+100 safety points claim pannunga</button>
+            </div>
+        </section>
+
+        <!-- MODULE 3: SPOT THE PHISHING WEBSITE -->
+        <section id="phishing-spotter" class="module">
+            <div class="module-header">
+                <h2>🕵️ Spot the Phishing Website</h2>
+                <p>Browser address-um page details-um gavanama paarunga. Idhu original website-aa illa phishing trap-aa?</p>
+            </div>
+            <div class="browser-mockup">
+                <div class="browser-bar">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <div class="url-box" id="browser-url">
+                        <span id="lock-icon">🔓</span>
+                        <span id="url-text">Loading...</span>
+                    </div>
+                </div>
+                <div class="browser-content" id="browser-content"></div>
+                <div class="phish-controls" id="phish-controls">
+                    <button class="btn-safe" onclick="checkPhishing(true)">✅ Original website</button>
+                    <button class="btn-danger" onclick="checkPhishing(false)">🚨 Phishing scam</button>
+                </div>
+                <div id="phish-feedback" class="feedback-box hidden"></div>
+            </div>
+        </section>
+
+        <!-- MODULE 4: PRIVACY & DATA PROTECTION -->
+        <section id="privacy-awareness" class="module">
+            <div class="module-header">
+                <h2>🛡️ Privacy & Data Protection</h2>
+                <p>Unga personal information-ai safe-a vaikkavum, app permissions-ai gavanama manage pannavum sariyana action-ai choose pannunga. Indha topic-la adhigapatcham 100 points kidaikkum.</p>
+            </div>
+            <div class="hacker-card awareness-card">
+                <div class="challenge-banner" id="privacy-counter">Question 1 / 3</div>
+                <h3 class="awareness-question" id="privacy-question"></h3>
+                <div class="chat-options" id="privacy-options"></div>
+                <div id="privacy-feedback" class="feedback-box hidden"></div>
+            </div>
+        </section>
+
+        <!-- MODULE 5: DEVICE SECURITY & INCIDENT RESPONSE -->
+        <section id="device-security" class="module">
+            <div class="module-header">
+                <h2>📲 Device Security & Incident Response</h2>
+                <p>Device tholainjaalo, suspicious activity therinjaalo unga account-ai secure panna best next step-ai choose pannunga. Indha topic-la adhigapatcham 100 points kidaikkum.</p>
+            </div>
+            <div class="hacker-card awareness-card">
+                <div class="challenge-banner" id="device-counter">Question 1 / 3</div>
+                <h3 class="awareness-question" id="device-question"></h3>
+                <div class="chat-options" id="device-options"></div>
+                <div id="device-feedback" class="feedback-box hidden"></div>
+            </div>
+        </section>
+
+        <!-- MODULE 6: E-CERTIFICATE OF APPRECIATION -->
+        <section id="certificate-tab" class="module">
+            <div class="cert-controls-top">
+                <div class="name-edit-box">
+                    <label for="cert-name-edit">Participant Name on Certificate:</label>
+                    <input type="text" id="cert-name-edit" oninput="syncParticipantName(this.value)" placeholder="Your Name">
+                </div>
+                <div class="cert-actions">
+                    <button class="btn-safe" onclick="downloadCertificate()">⬇️ Download E-Certificate (PNG)</button>
+                    <button class="tab-btn" onclick="resetAll()">🔄 New Randomized Quiz</button>
+                </div>
+                <p id="certificate-status" class="certificate-status" role="status" aria-live="polite">
+                    Your certificate will download as a PNG.
+                </p>
+            </div>
+
+            <!-- Live HTML Certificate Preview -->
+            <div class="certificate-wrapper" id="certificate-preview">
+                <div class="cert-outer-border">
+                    <div class="cert-inner-border">
+                        <div class="cert-header-badge">🛡️ CYBERSHIELD AWARENESS INITIATIVE</div>
+                        <h1 class="cert-main-title" id="cert-title">CERTIFICATE OF PARTICIPATION</h1>
+                        <p class="cert-subtitle">This certifies that</p>
+                        <h2 class="cert-recipient-name" id="cert-display-name">Participant Name</h2>
+                        <p class="cert-body-text" id="cert-description">
+                            has participated in this cyber-safety awareness challenge.
+                        </p>
+                        <div class="cert-program">CyberShield Interactive Cyber Security Simulation</div>
+                        <div class="cert-metrics">
+                            <div class="metric-item">
+                                <span>SAFETY SCORE</span>
+                                <strong id="cert-score-val">0 / 500</strong>
+                            </div>
+                            <div class="metric-item">
+                                <span>RANK ACHIEVED</span>
+                                <strong id="cert-rank-val">Cyber Participant</strong>
+                            </div>
+                            <div class="metric-item">
+                                <span>DATE ISSUED</span>
+                                <strong id="cert-date-val"> Nov 27, 2026</strong>
+                            </div>
+                        </div>
+                        <div class="cert-footer">
+                            <div class="sig-block">
+                                <div class="sig-line">Yogapriyan</div>
+                                <small>Certificate Issuer</small>
+                            </div>
+                            <div class="cert-verification">
+                                <img id="cert-logo" src="logoCreator_imagetologo.png" alt="Cyber Security India logo">
+                                <img id="cert-csai-logo" src="images (2).jpg" alt="Cyber Security Association of India logo">
+                                <img id="cert-cbi-logo" src="images.png" alt="Central Bureau of Investigation logo">
+                            </div>
+                            <div class="sig-block">
+                                <div class="sig-line" id="cert-id-val">CS-2026-8841</div>
+                                <small>Certificate ID</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Hidden High-Res Canvas for Direct PNG Download -->
+            <canvas id="cert-canvas" width="1200" height="850" style="display:none;"></canvas>
+        </section>
+    </main>
+
+    <aside class="ai-coach-shell" aria-label="CyberShield AI coach">
+        <button id="ai-coach-toggle" class="ai-coach-toggle" type="button" aria-controls="ai-coach-panel" aria-expanded="false">
+            🤖 Ask CyberShield AI
+        </button>
+        <section id="ai-coach-panel" class="ai-coach-panel hidden" aria-labelledby="ai-coach-title">
+            <header class="ai-coach-header">
+                <div>
+                    <h2 id="ai-coach-title">CyberShield AI Coach</h2>
+                    <span>Gemini-powered cyber-safety tutor</span>
+                </div>
+                <button id="ai-coach-clear" class="ai-coach-clear" type="button">Clear</button>
+                <button id="ai-coach-close" class="ai-coach-close" type="button" aria-label="Close AI coach">×</button>
+            </header>
+            <p class="ai-coach-disclaimer">
+                AI can make mistakes. Your question, recent chat, first name, and score are sent to Google Gemini. Never share passwords, OTPs, API keys, or private documents.
+            </p>
+            <div id="ai-coach-messages" class="ai-coach-messages" role="log" aria-live="polite" aria-relevant="additions">
+                <article class="ai-coach-message assistant">
+                    <strong>Byte</strong>
+                    <p id="ai-coach-greeting">Vanakkam! Ask me about scams, privacy, passwords, account recovery, or device safety.</p>
+                </article>
+            </div>
+            <div class="ai-coach-prompts" aria-label="Suggested questions">
+                <button type="button" data-coach-prompt="Phishing message-ai eppadi identify pannalaam?">Spot phishing</button>
+                <button type="button" data-coach-prompt="My account hack aana udane enna steps edukkanum?">Account recovery</button>
+                <button type="button" data-coach-prompt="MFA-na enna? Simple-a teach pannunga.">Learn MFA</button>
+            </div>
+            <form id="ai-coach-form" class="ai-coach-form">
+                <label class="sr-only" for="ai-coach-input">Ask a cyber-safety question</label>
+                <textarea id="ai-coach-input" maxlength="1200" rows="2" placeholder="Unga cyber-safety kelviyai type pannunga..." required></textarea>
+                <div class="ai-coach-form-footer">
+                    <span>Max 1,200 characters</span>
+                    <button id="ai-coach-send" class="ai-coach-send" type="submit">Send ➤</button>
+                </div>
+            </form>
+        </section>
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+</html>
